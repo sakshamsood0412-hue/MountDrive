@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b1118" />
+    <title>Ridgeline — Mountain Drive</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-root"></div>
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">R</div>
+          <div>
+            <div class="brand-name">RIDGELINE</div>
+            <div class="brand-sub">ALPINE MOTORING EXPERIENCE</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="top-status">
+            <div class="status-dot"></div>
+            <span>10 KM FUEL RUN</span>
+            <span class="status-divider"></span>
+            <span id="fps">-- FPS</span>
+          </div>
+          <div class="header-actions">
+            <button id="audio-toggle" type="button" aria-label="Enable game audio" aria-pressed="false">ENABLE AUDIO</button>
+            <button id="pause-button" type="button" data-action="pause" aria-label="Pause driving">PAUSE</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hud-left">
+        <div class="hud-label">SPEED</div>
+        <div class="speed-readout"><span id="speed">000</span><small>KM/H</small></div>
+        <div class="speed-track"><div id="speed-fill"></div></div>
+        <div class="gear-line"><span>GEAR</span><strong id="gear">1</strong><span class="gear-separator">/</span><span>SPORT</span></div>
+      </section>
+
+      <div class="mission-panel">
+        <div class="mission-heading"><span>MISSION DISTANCE</span><strong id="distance">10.00 km</strong></div>
+        <div class="mission-track">
+          <span class="mission-car" aria-label="Your car">🚘</span>
+          <div class="mission-rail"><div id="mission-progress-fill"></div></div>
+          <span class="mission-pump" aria-label="Petrol pump">⛽</span>
+        </div>
+        <div class="fuel-row">
+          <span class="fuel-label">FUEL</span>
+          <div class="fuel-track"><div id="fuel-fill"></div></div>
+          <strong id="fuel-value">100%</strong>
+        </div>
+      </div>
+
+      <div class="camera-chip"><span class="camera-dot"></span><span id="camera-name">CHASE CAMERA</span><button type="button" data-action="camera" aria-label="Change camera">C</button></div>
+      <section id="perf-panel" class="perf-panel" hidden aria-label="Live performance telemetry">
+        <div class="perf-panel-head"><div><span class="perf-kicker">LIVE TELEMETRY / F3</span><strong>PERFORMANCE MONITOR</strong></div><button id="perf-export" type="button">EXPORT JSON</button></div>
+        <div class="perf-grid">
+          <div><small>AVG FPS</small><strong id="perf-average">N/A</strong></div>
+          <div><small>1% LOW</small><strong id="perf-low">N/A</strong></div>
+          <div><small>P95 FRAME</small><strong id="perf-frame">N/A</strong></div>
+          <div><small>P95 MAIN THREAD</small><strong id="perf-cpu">N/A</strong></div>
+          <div><small>GPU FRAME</small><strong id="perf-gpu">N/A</strong></div>
+          <div><small>JS HEAP</small><strong id="perf-memory">N/A</strong></div>
+          <div><small>DRAW CALLS</small><strong id="perf-calls">N/A</strong></div>
+          <div><small>TRIANGLES</small><strong id="perf-triangles">N/A</strong></div>
+          <div><small>QUALITY TIER</small><strong id="perf-quality">N/A</strong></div>
+        </div>
+        <div id="perf-device" class="perf-device">Device data unavailable</div>
+      </section>
+
+      <footer class="bottom-hud">
+        <div class="keyboard-hints">
+          <div class="hint-group"><span class="keycap">W</span><span class="keycap">S</span><span>THROTTLE / BRAKE</span></div>
+          <div class="hint-group"><span class="keycap">A</span><span class="keycap">D</span><span>STEER</span></div>
+          <div class="hint-group"><span class="keycap">C</span><span>CHANGE CAMERA</span></div>
+        </div>
+        <div class="bottom-note">REACH THE PUMP BEFORE FUEL RUNS OUT <span>·</span> R RESTART</div>
+      </footer>
+
+      <div class="touch-controls" aria-label="Touch driving controls">
+        <div class="touch-steer">
+          <button data-control="left" aria-label="Steer left">◀</button>
+          <button data-control="right" aria-label="Steer right">▶</button>
+        </div>
+        <div class="touch-pedals">
+          <button data-control="brake" aria-label="Brake">BRAKE</button>
+          <button data-control="accelerate" aria-label="Accelerate">GO</button>
+        </div>
+      </div>
+      <section id="finish-screen" class="finish-screen" aria-live="polite">
+        <div class="finish-card">
+          <div class="finish-kicker">MISSION COMPLETE</div>
+          <h1 id="finish-title">PUMP REACHED</h1>
+          <div class="finish-stats">
+            <div><small>TIME</small><strong id="finish-time">00:00.0</strong></div>
+            <div><small>TOP SPEED</small><strong id="finish-top-speed">0 km/h</strong></div>
+          </div>
+          <button class="finish-restart" type="button" data-action="restart">DRIVE AGAIN</button>
+          <p>OR PRESS <kbd>R</kbd> TO RESTART</p>
+        </div>
+      </section>
+      <section id="pause-screen" class="pause-screen" aria-live="polite" aria-label="Game paused">
+        <div class="pause-card">
+          <div class="finish-kicker">RIDGELINE / PAUSED</div>
+          <h2>TAKE A BREATHER</h2>
+          <p>Your mountain run is safely paused.</p>
+          <button type="button" data-action="resume">RESUME DRIVE</button>
+          <small>PRESS P OR ESC TO RESUME</small>
+        </div>
+      </section>
+      <div id="loading" class="loading-screen"><div class="loading-mark">R</div><div class="loading-title">RIDGELINE</div><div class="loading-line"><span></span></div><small>PREPARING THE MOUNTAIN PASS</small></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
