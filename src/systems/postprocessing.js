@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { CinematicGradePass } from './cinematicGrade.js';
 import { VolumetricFogPass } from './volumetricFog.js';
@@ -22,26 +21,8 @@ export function createPostProcessing(renderer, scene, camera, options = {}) {
 
   let ssaoPass = null;
   let bloomPass = null;
-  if (SETTINGS.postProcessing.ssao && !options.lowPower) {
-    const ssao = new SSAOPass(scene, camera, window.innerWidth, window.innerHeight);
-    // Broad 3 m AO catches the car-to-road contact shadow; the SSAO kernel
-    // also resolves the tighter wheel-arch, tyre and rock-crack contacts.
-    ssao.kernelRadius = SETTINGS.postProcessing.ssaoRadius;
-    ssao.kernelSize = SETTINGS.postProcessing.ssaoKernelSize;
-    ssao.minDistance = SETTINGS.postProcessing.ssaoMinDistance;
-    ssao.maxDistance = SETTINGS.postProcessing.ssaoMaxDistance;
-    ssao.output = SSAOPass.OUTPUT.Default;
-    ssao.blur = SETTINGS.postProcessing.ssaoBlur;
-    ssao.blurRadius = SETTINGS.postProcessing.ssaoBlurRadius;
-    ssao.blurStdDev = SETTINGS.postProcessing.ssaoBlurStdDev;
-    ssao.aoClamp = 0.7;
-    ssao.ao2Clamp = 0.7;
-    ssao.lumInfluence = 0.65;
-    composer.addPass(ssao);
-    ssaoPass = ssao;
-  }
-
-  const volumetricFog = new VolumetricFogPass(camera, window.innerWidth, window.innerHeight);
+  // SSAOPass was removed in Three.js r188. SSAO is temporarily disabled.
+    const volumetricFog = new VolumetricFogPass(camera, window.innerWidth, window.innerHeight);
   composer.addPass(volumetricFog);
 
   const depthOfField = options.lowPower
